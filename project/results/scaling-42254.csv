@@ -1,0 +1,3 @@
+version,instance,n_exams,n_students,n_slots,runs,steps,patience,steps_done_sum,imbalance,workers,schedule,chunk,start_method,pinned,cpus_available,cores_used,load_before,load_after,repeat,pool_start_s,init_max_s,compute_wall_s,total_s,anneal_sum_s,stream_sum_s,checksum,node,job_id,date,load_s,prepare_s,write_s
+numba-pool,uta-s-92,638,21329,35,64,1000000,0,64000000,1.000000,0,none,0,none,1,2,1,59.168945,59.297363,0,0.000000,0.102717,9.432973,9.535691,8.789656,0.642571,1380595238,fortran,42254,2026-12-04T11:09:12,0.797830,0.006988,0.000000
+numba-pool,uta-s-92,638,21329,35,64,1000000,0,64000000,1.000000,1,dynamic,1,fork,1,2,1,59.297363,59.485840,0,0.004910,0.001627,9.451938,9.460716,8.802873,0.640812,1380595238,fortran,42254,2026-12-04T11:09:21,0.797830,0.006965,0.000233
