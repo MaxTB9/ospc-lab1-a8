@@ -34,7 +34,8 @@ RUNS=${RUNS:-256}
 STEPS=${STEPS:-500000}
 SCHEDULE=${SCHEDULE:-dynamic}
 CHUNK=${CHUNK:-1}
-INSTANCE=${INSTANCE:-toy}      # toy | generated
+INSTANCE=${INSTANCE:-toy}      # toy | generated | toronto
+DATA_DIR=${DATA_DIR:-../data/toronto}; TORONTO_NAME=${TORONTO_NAME:-uta-s-92}
 EXAMS=${EXAMS:-200}; STUDENTS=${STUDENTS:-1000}; SLOTS=${SLOTS:-20}
 
 cd "${SLURM_SUBMIT_DIR:-.}/src"
@@ -62,6 +63,7 @@ anneal(i, initial_timetable(i), make_stream(i, p, 0), p)"
 
 python3 runner.py --workers "$WLIST" --repeats "$REPEATS" --runs "$RUNS" --steps "$STEPS" \
   --schedule "$SCHEDULE" --chunk "$CHUNK" --instance "$INSTANCE" \
-  --exams "$EXAMS" --students "$STUDENTS" --slots "$SLOTS" --out "$OUT"
+  --exams "$EXAMS" --students "$STUDENTS" --slots "$SLOTS" \
+  --data-dir "$DATA_DIR" --toronto-name "$TORONTO_NAME" --out "$OUT"
 
 echo "done: $OUT"

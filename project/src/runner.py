@@ -235,6 +235,11 @@ CSV_COLUMNS = [
 def _instance(args):
     if args.instance == "toy":
         return toy_instance()
+    if args.instance == "toronto":
+        from data import download_toronto, load_toronto   # Abdelaziz's loader, unchanged
+        if args.download:                                 # explicit: needs internet
+            download_toronto(args.data_dir)
+        return load_toronto(args.data_dir, args.toronto_name)
     from generator import generate_instance
     return generate_instance(args.exams, args.students, args.slots)
 
@@ -252,7 +257,13 @@ def main():
     ap.add_argument("--schedule", choices=("static", "dynamic"), default="dynamic")
     ap.add_argument("--chunk", type=int, default=1)
     ap.add_argument("--start-method", choices=("fork", "spawn", "forkserver"))
-    ap.add_argument("--instance", choices=("toy", "generated"), default="toy")
+    ap.add_argument("--instance", choices=("toy", "generated", "toronto"), default="toy")
+    ap.add_argument("--data-dir", default="../data/toronto",
+                    help="folder with the Toronto .crs/.stu files (--instance toronto)")
+    ap.add_argument("--toronto-name", default="uta-s-92",
+                    help="Toronto instance, e.g. uta-s-92 (638 exams, 21,329 students)")
+    ap.add_argument("--download", action="store_true",
+                    help="download the Toronto data into --data-dir first (needs internet)")
     ap.add_argument("--exams", type=int, default=200)
     ap.add_argument("--students", type=int, default=1000)
     ap.add_argument("--slots", type=int, default=20)

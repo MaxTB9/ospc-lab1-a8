@@ -28,7 +28,8 @@ REPEATS=${REPEATS:-5}
 RUNS=${RUNS:-512}
 STEPS=${STEPS:-1000000}
 PATIENCE=${PATIENCE:-20000}
-INSTANCE=${INSTANCE:-toy}              # toy | generated
+INSTANCE=${INSTANCE:-toy}              # toy | generated | toronto
+DATA_DIR=${DATA_DIR:-../data/toronto}; TORONTO_NAME=${TORONTO_NAME:-uta-s-92}
 EXAMS=${EXAMS:-200}; STUDENTS=${STUDENTS:-1000}; SLOTS=${SLOTS:-20}
 
 cd "${SLURM_SUBMIT_DIR:-.}/src"
@@ -50,7 +51,8 @@ anneal(i, initial_timetable(i), make_stream(i, p, 0), p)"
 
 common=(--workers "$WORKERS" --repeats "$REPEATS" --runs "$RUNS" --steps "$STEPS"
         --patience "$PATIENCE" --instance "$INSTANCE" --exams "$EXAMS"
-        --students "$STUDENTS" --slots "$SLOTS" --out "$OUT")
+        --students "$STUDENTS" --slots "$SLOTS" --data-dir "$DATA_DIR"
+        --toronto-name "$TORONTO_NAME" --out "$OUT")
 
 echo "== static =="
 python3 runner.py "${common[@]}" --schedule static
