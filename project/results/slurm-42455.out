@@ -1,0 +1,130 @@
+# node fortran, 64 CPUs, job 42455
+date: 2026-12-04T18:47:34+01:00
+asked: 64 CPUs, 16384 MB memory, partition cpu
+thread variables: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+python: /data/software/envs/ospc/bin/python 3.12.15
+numpy: 2.5.4
+numba: 0.68.0
+allowed CPUs: 64 -> 36,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,292,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325
+threadpool: blas openblas 1 threads
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+L1d cache:                               12 MiB (256 instances)
+L2 cache:                                256 MiB (256 instances)
+L3 cache:                                1 GiB (32 instances)
+NUMA node(s):                            2
+cache of CPU 36: L1 Data 48K, shared by CPUs 36,292
+cache of CPU 36: L1 Instruction 32K, shared by CPUs 36,292
+cache of CPU 36: L2 Unified 1024K, shared by CPUs 36,292
+cache of CPU 36: L3 Unified 32768K, shared by CPUs 32-39,288-295
+node load: 28.16 32.89 42.13
+workers=1 2 repeats=5 runs=1024 steps=1000000 per_worker=128 osw=2 race=0 race_runs=5
+instance=toronto toronto_name=uta-s-92 data_dir=../data/toronto
+skipped part 0: the one-core race comes from Zhenyang's job (RACE=1 runs it here)
+== part 1: strong scaling, 1024 runs: the sequential run, then pool and threads alternate for every count ==
+workers=0 repeat=0 pool_start=0.000s wall=161.949s checksum=2360736627
+workers=0 repeat=1 pool_start=0.000s wall=161.609s checksum=2360736627
+workers=0 repeat=2 pool_start=0.000s wall=160.644s checksum=2360736627
+workers=0 repeat=3 pool_start=0.000s wall=160.527s checksum=2360736627
+workers=0 repeat=4 pool_start=0.000s wall=160.374s checksum=2360736627
+workers=1 repeat=0 pool_start=0.780s wall=160.885s checksum=2360736627
+workers=1 repeat=1 pool_start=0.159s wall=160.807s checksum=2360736627
+workers=1 repeat=2 pool_start=0.160s wall=160.899s checksum=2360736627
+workers=1 repeat=3 pool_start=0.159s wall=160.785s checksum=2360736627
+workers=1 repeat=4 pool_start=0.159s wall=160.857s checksum=2360736627
+kernel ready in 0.168s (compiled or from cache)
+threads=1 repeat=0 pool_start=0.002s wall=169.429s checksum=2360736627 pinned=1
+threads=1 repeat=1 pool_start=0.001s wall=179.417s checksum=2360736627 pinned=1
+threads=1 repeat=2 pool_start=0.001s wall=179.183s checksum=2360736627 pinned=1
+threads=1 repeat=3 pool_start=0.001s wall=193.372s checksum=2360736627 pinned=1
+threads=1 repeat=4 pool_start=0.001s wall=193.191s checksum=2360736627 pinned=1
+workers=2 repeat=0 pool_start=0.213s wall=97.180s checksum=2360736627
+workers=2 repeat=1 pool_start=0.211s wall=96.446s checksum=2360736627
+workers=2 repeat=2 pool_start=0.210s wall=96.470s checksum=2360736627
+workers=2 repeat=3 pool_start=0.215s wall=99.436s checksum=2360736627
+workers=2 repeat=4 pool_start=2.113s wall=100.164s checksum=2360736627
+kernel ready in 0.198s (compiled or from cache)
+threads=2 repeat=0 pool_start=0.002s wall=114.926s checksum=2360736627 pinned=1
+threads=2 repeat=1 pool_start=0.002s wall=101.800s checksum=2360736627 pinned=1
+threads=2 repeat=2 pool_start=0.002s wall=95.289s checksum=2360736627 pinned=1
+threads=2 repeat=3 pool_start=0.001s wall=95.389s checksum=2360736627 pinned=1
+threads=2 repeat=4 pool_start=0.002s wall=95.185s checksum=2360736627 pinned=1
+== part 2: weak scaling, 128 runs per worker ==
+workers=1 repeat=0 pool_start=0.230s wall=23.818s checksum=911569190
+workers=1 repeat=1 pool_start=0.197s wall=23.821s checksum=911569190
+workers=1 repeat=2 pool_start=0.211s wall=25.882s checksum=911569190
+workers=1 repeat=3 pool_start=0.214s wall=23.868s checksum=911569190
+workers=1 repeat=4 pool_start=0.198s wall=23.744s checksum=911569190
+kernel ready in 0.176s (compiled or from cache)
+threads=1 repeat=0 pool_start=0.002s wall=23.238s checksum=911569190 pinned=1
+threads=1 repeat=1 pool_start=0.001s wall=23.523s checksum=911569190 pinned=1
+threads=1 repeat=2 pool_start=0.001s wall=23.714s checksum=911569190 pinned=1
+threads=1 repeat=3 pool_start=0.001s wall=23.669s checksum=911569190 pinned=1
+threads=1 repeat=4 pool_start=0.001s wall=23.653s checksum=911569190 pinned=1
+workers=2 repeat=0 pool_start=0.206s wall=23.784s checksum=1207138531
+workers=2 repeat=1 pool_start=0.190s wall=23.268s checksum=1207138531
+workers=2 repeat=2 pool_start=0.184s wall=22.547s checksum=1207138531
+workers=2 repeat=3 pool_start=0.180s wall=21.110s checksum=1207138531
+workers=2 repeat=4 pool_start=0.155s wall=20.560s checksum=1207138531
+kernel ready in 0.159s (compiled or from cache)
+threads=2 repeat=0 pool_start=0.002s wall=20.361s checksum=1207138531 pinned=1
+threads=2 repeat=1 pool_start=0.001s wall=20.750s checksum=1207138531 pinned=1
+threads=2 repeat=2 pool_start=0.001s wall=20.807s checksum=1207138531 pinned=1
+threads=2 repeat=3 pool_start=0.002s wall=20.814s checksum=1207138531 pinned=1
+threads=2 repeat=4 pool_start=0.001s wall=20.936s checksum=1207138531 pinned=1
+== part 3: operating-system counters at 2 workers (system time, context switches, page faults, peak memory) ==
+-- /usr/bin/time -v, pool, 2 workers --
+workers=2 repeat=0 pool_start=0.173s wall=83.977s checksum=2360736627
+	Command being timed: "python runner.py --workers 2 --repeats 1 --runs 1024 --steps 1000000 --instance toronto --data-dir ../data/toronto --toronto-name uta-s-92 --out /tmp/tmp.md46go9mzB/os-pool.csv"
+	User time (seconds): 166.95
+	System time (seconds): 1.77
+	Percent of CPU this job got: 198%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:24.85
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 163976
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1180338
+	Voluntary context switches: 6954
+	Involuntary context switches: 3370
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- /usr/bin/time -v, threads, 2 threads --
+kernel ready in 0.179s (compiled or from cache)
+threads=2 repeat=0 pool_start=0.002s wall=83.369s checksum=2360736627 pinned=1
+	Command being timed: "python run_threads.py --threads 2 --repeats 1 --runs 1024 --steps 1000000 --instance toronto --data-dir ../data/toronto --toronto-name uta-s-92 --out /tmp/tmp.md46go9mzB/os-threads.csv"
+	User time (seconds): 165.50
+	System time (seconds): 1.84
+	Percent of CPU this job got: 198%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:24.17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 249680
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1434383
+	Voluntary context switches: 2576
+	Involuntary context switches: 370
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+node load at the end: 84.40 99.81 109.71
+done: ../results/threads-42455-*.csv
