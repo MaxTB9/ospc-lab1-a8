@@ -17,6 +17,10 @@ Scheduling
   static:  the run ids are split into `workers` contiguous blocks up front, one private
            queue per worker (no balancing; the baseline to compare against).
 
+Sequential baseline: `--workers 0` runs the same runs in the main process with no pool
+(run_sequential, workers=0 in the CSV). Speedup is measured against this row; the
+1-worker pool row minus this row is the pure cost of having a pool.
+
 Pool start time (the required overhead) = from just before the first worker process is
 started until every worker has reported ready (process start, imports, pinning, Numba
 warm-up). It is measured per batch, so each (workers, repeat) row has its own sample.
@@ -167,6 +171,54 @@ def run_batch(inst, params, run_ids, workers, schedule="dynamic", chunk=1,
     return summary, rows
 
 
+def run_sequential(inst, params, run_ids):
+    """The true sequential baseline: the same runs in THIS process, no pool, no queues,
+    no worker processes. Same warm-up, same timers and same row format as run_batch, with
+    workers=0 (schedule/chunk 'none'), so the cost of the pool shows up as the difference
+    between the 1-worker pool and this row. Pinned to the same first core as pool worker 0
+    when affinity is available, and the previous affinity is restored afterwards."""
+    t_prep = perf_counter()
+    start = initial_timetable(inst)
+    prepare_s = perf_counter() - t_prep
+    cpus = pin_order(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else []
+    old_affinity = os.sched_getaffinity(0) if cpus else None
+    load_before = os.getloadavg()[0]
+    ids = [int(i) for i in run_ids]
+    try:
+        t_total = perf_counter()
+        if cpus:
+            os.sched_setaffinity(0, {cpus[0]})
+        warm = params._replace(max_steps=WARMUP_STEPS, patience=0)
+        anneal(inst, start, make_stream(inst, warm, 0), warm)   # same warm-up as a worker
+        init_s = perf_counter() - t_total
+        t_run = perf_counter()
+        rows = []
+        for run_id in ids:
+            a = perf_counter()
+            stream = make_stream(inst, params, run_id)
+            b = perf_counter()
+            r = anneal(inst, start, stream, params)
+            c = perf_counter()
+            rows.append((run_id, 0, b - a, c - b, r.score, r.best_score,
+                         r.accepted, r.steps_done, zlib.crc32(r.timetable.tobytes())))
+        wall_s = perf_counter() - t_run
+        total_s = perf_counter() - t_total
+    finally:
+        if old_affinity is not None:
+            os.sched_setaffinity(0, old_affinity)
+    crcs = np.array([r[8] for r in rows], dtype=np.uint32)
+    summary = dict(
+        workers=0, schedule="none", chunk=0, start_method="none",
+        pool_start_s=0.0, init_max_s=init_s, prepare_s=prepare_s,
+        compute_wall_s=wall_s, total_s=total_s,
+        anneal_sum_s=sum(r[3] for r in rows), stream_sum_s=sum(r[2] for r in rows),
+        checksum=zlib.crc32(crcs.tobytes()), pinned=int(bool(cpus)),
+        imbalance=1.0, steps_done_sum=sum(r[7] for r in rows),
+        cpus_available=len(cpus), cores_used=1,
+        load_before=load_before, load_after=os.getloadavg()[0])
+    return summary, rows
+
+
 CSV_COLUMNS = [
     "version", "instance", "n_exams", "n_students", "n_slots", "runs", "steps", "patience",
     "steps_done_sum", "imbalance",
@@ -189,7 +241,8 @@ def _instance(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--workers", default="1,2,4", help="comma list, e.g. 1,2,4,8")
+    ap.add_argument("--workers", default="1,2,4",
+                    help="comma list, e.g. 0,1,2,4,8; 0 = sequential run, no pool")
     ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--runs", type=int, default=32, help="annealing runs per batch")
     ap.add_argument("--steps", type=int, default=200_000)
@@ -219,8 +272,11 @@ def main():
             out.writeheader()
         for workers in [int(w) for w in args.workers.split(",")]:
             for repeat in range(args.repeats):
-                s, _ = run_batch(inst, params, range(args.runs), workers,
-                                 args.schedule, args.chunk, args.start_method)
+                if workers == 0:     # sequential baseline: no pool at all
+                    s, _ = run_sequential(inst, params, range(args.runs))
+                else:
+                    s, _ = run_batch(inst, params, range(args.runs), workers,
+                                     args.schedule, args.chunk, args.start_method)
                 row = dict(s, version=VERSION, instance=inst.name, n_exams=inst.n_exams,
                            n_students=inst.n_students, n_slots=inst.n_slots,
                            runs=args.runs, steps=args.steps, patience=args.patience,

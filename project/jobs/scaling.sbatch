@@ -28,7 +28,7 @@
 set -euo pipefail
 module load numba/0.58.1-foss-2023a
 
-WORKERS=${WORKERS:-"1 2 4 8 16 32 64"}
+WORKERS=${WORKERS:-"0 1 2 4 8 16 32 64"}   # 0 = sequential run, no pool (the baseline)
 REPEATS=${REPEATS:-5}
 RUNS=${RUNS:-256}
 STEPS=${STEPS:-500000}
