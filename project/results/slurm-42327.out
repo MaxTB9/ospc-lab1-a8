@@ -1,0 +1,240 @@
+# node fortran, 64 CPUs, job 42327
+date: 2026-12-04T16:53:04+01:00
+asked: 64 CPUs, 16384 MB memory, partition cpu
+thread variables: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+python: /data/software/envs/ospc/bin/python 3.12.15
+numpy: 2.5.4
+numba: 0.68.0
+allowed CPUs: 64 -> 35,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,291,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382
+threadpool: blas openblas 1 threads
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+L1d cache:                               12 MiB (256 instances)
+L2 cache:                                256 MiB (256 instances)
+L3 cache:                                1 GiB (32 instances)
+NUMA node(s):                            2
+cache of CPU 35: L1 Data 48K, shared by CPUs 35,291
+cache of CPU 35: L1 Instruction 32K, shared by CPUs 35,291
+cache of CPU 35: L2 Unified 1024K, shared by CPUs 35,291
+cache of CPU 35: L3 Unified 32768K, shared by CPUs 32-39,288-295
+node load: 165.48 166.48 140.60
+workers=1 2 4 8 16 32 64 repeats=5 runs=1024 steps=1000000 per_worker=128 osw=32 race=0 race_runs=5
+instance=toronto toronto_name=uta-s-92 data_dir=../data/toronto
+skipped part 0: the one-core race comes from Zhenyang's job (RACE=1 runs it here)
+== part 1: strong scaling, 1024 runs: the sequential run, then pool and threads alternate for every count ==
+workers=0 repeat=0 pool_start=0.000s wall=196.905s checksum=2360736627
+workers=0 repeat=1 pool_start=0.000s wall=196.891s checksum=2360736627
+workers=0 repeat=2 pool_start=0.000s wall=196.699s checksum=2360736627
+workers=0 repeat=3 pool_start=0.000s wall=198.015s checksum=2360736627
+workers=0 repeat=4 pool_start=0.000s wall=203.798s checksum=2360736627
+workers=1 repeat=0 pool_start=1.925s wall=206.202s checksum=2360736627
+workers=1 repeat=1 pool_start=0.199s wall=212.281s checksum=2360736627
+workers=1 repeat=2 pool_start=0.199s wall=201.472s checksum=2360736627
+workers=1 repeat=3 pool_start=0.199s wall=202.038s checksum=2360736627
+workers=1 repeat=4 pool_start=0.200s wall=195.955s checksum=2360736627
+kernel ready in 0.514s (compiled or from cache)
+threads=1 repeat=0 pool_start=0.002s wall=196.757s checksum=2360736627 pinned=1
+threads=1 repeat=1 pool_start=0.001s wall=197.726s checksum=2360736627 pinned=1
+threads=1 repeat=2 pool_start=0.001s wall=196.117s checksum=2360736627 pinned=1
+threads=1 repeat=3 pool_start=0.001s wall=190.145s checksum=2360736627 pinned=1
+threads=1 repeat=4 pool_start=0.001s wall=161.290s checksum=2360736627 pinned=1
+workers=2 repeat=0 pool_start=0.165s wall=80.913s checksum=2360736627
+workers=2 repeat=1 pool_start=0.161s wall=80.829s checksum=2360736627
+workers=2 repeat=2 pool_start=0.163s wall=80.881s checksum=2360736627
+workers=2 repeat=3 pool_start=0.161s wall=80.668s checksum=2360736627
+workers=2 repeat=4 pool_start=0.160s wall=80.748s checksum=2360736627
+kernel ready in 0.153s (compiled or from cache)
+threads=2 repeat=0 pool_start=0.002s wall=80.511s checksum=2360736627 pinned=1
+threads=2 repeat=1 pool_start=0.001s wall=80.512s checksum=2360736627 pinned=1
+threads=2 repeat=2 pool_start=0.001s wall=80.747s checksum=2360736627 pinned=1
+threads=2 repeat=3 pool_start=0.001s wall=80.599s checksum=2360736627 pinned=1
+threads=2 repeat=4 pool_start=0.001s wall=80.706s checksum=2360736627 pinned=1
+workers=4 repeat=0 pool_start=0.170s wall=40.429s checksum=2360736627
+workers=4 repeat=1 pool_start=0.146s wall=40.528s checksum=2360736627
+workers=4 repeat=2 pool_start=0.159s wall=40.551s checksum=2360736627
+workers=4 repeat=3 pool_start=0.147s wall=40.534s checksum=2360736627
+workers=4 repeat=4 pool_start=0.156s wall=40.467s checksum=2360736627
+kernel ready in 0.140s (compiled or from cache)
+threads=4 repeat=0 pool_start=0.003s wall=40.390s checksum=2360736627 pinned=1
+threads=4 repeat=1 pool_start=0.002s wall=40.366s checksum=2360736627 pinned=1
+threads=4 repeat=2 pool_start=0.002s wall=40.384s checksum=2360736627 pinned=1
+threads=4 repeat=3 pool_start=0.002s wall=40.403s checksum=2360736627 pinned=1
+threads=4 repeat=4 pool_start=0.002s wall=40.394s checksum=2360736627 pinned=1
+workers=8 repeat=0 pool_start=0.172s wall=20.366s checksum=2360736627
+workers=8 repeat=1 pool_start=0.152s wall=20.432s checksum=2360736627
+workers=8 repeat=2 pool_start=0.201s wall=20.355s checksum=2360736627
+workers=8 repeat=3 pool_start=0.164s wall=20.319s checksum=2360736627
+workers=8 repeat=4 pool_start=0.152s wall=20.338s checksum=2360736627
+kernel ready in 0.142s (compiled or from cache)
+threads=8 repeat=0 pool_start=0.005s wall=20.359s checksum=2360736627 pinned=1
+threads=8 repeat=1 pool_start=0.003s wall=20.320s checksum=2360736627 pinned=1
+threads=8 repeat=2 pool_start=0.004s wall=20.374s checksum=2360736627 pinned=1
+threads=8 repeat=3 pool_start=0.003s wall=20.381s checksum=2360736627 pinned=1
+threads=8 repeat=4 pool_start=0.003s wall=20.332s checksum=2360736627 pinned=1
+workers=16 repeat=0 pool_start=0.176s wall=10.286s checksum=2360736627
+workers=16 repeat=1 pool_start=0.164s wall=10.436s checksum=2360736627
+workers=16 repeat=2 pool_start=0.163s wall=10.331s checksum=2360736627
+workers=16 repeat=3 pool_start=0.163s wall=10.342s checksum=2360736627
+workers=16 repeat=4 pool_start=0.164s wall=10.346s checksum=2360736627
+kernel ready in 0.142s (compiled or from cache)
+threads=16 repeat=0 pool_start=0.010s wall=10.322s checksum=2360736627 pinned=1
+threads=16 repeat=1 pool_start=0.007s wall=10.318s checksum=2360736627 pinned=1
+threads=16 repeat=2 pool_start=0.007s wall=10.301s checksum=2360736627 pinned=1
+threads=16 repeat=3 pool_start=0.007s wall=10.291s checksum=2360736627 pinned=1
+threads=16 repeat=4 pool_start=0.006s wall=10.275s checksum=2360736627 pinned=1
+workers=32 repeat=0 pool_start=0.182s wall=5.372s checksum=2360736627
+workers=32 repeat=1 pool_start=0.177s wall=5.353s checksum=2360736627
+workers=32 repeat=2 pool_start=0.183s wall=5.410s checksum=2360736627
+workers=32 repeat=3 pool_start=0.181s wall=5.321s checksum=2360736627
+workers=32 repeat=4 pool_start=0.184s wall=5.355s checksum=2360736627
+kernel ready in 0.137s (compiled or from cache)
+threads=32 repeat=0 pool_start=0.018s wall=5.382s checksum=2360736627 pinned=1
+threads=32 repeat=1 pool_start=0.012s wall=5.329s checksum=2360736627 pinned=1
+threads=32 repeat=2 pool_start=0.012s wall=5.312s checksum=2360736627 pinned=1
+threads=32 repeat=3 pool_start=0.012s wall=5.359s checksum=2360736627 pinned=1
+threads=32 repeat=4 pool_start=0.012s wall=5.337s checksum=2360736627 pinned=1
+workers=64 repeat=0 pool_start=0.298s wall=5.002s checksum=2360736627
+workers=64 repeat=1 pool_start=0.301s wall=4.992s checksum=2360736627
+workers=64 repeat=2 pool_start=0.324s wall=4.970s checksum=2360736627
+workers=64 repeat=3 pool_start=0.292s wall=4.976s checksum=2360736627
+workers=64 repeat=4 pool_start=0.294s wall=4.950s checksum=2360736627
+kernel ready in 0.140s (compiled or from cache)
+threads=64 repeat=0 pool_start=0.035s wall=4.930s checksum=2360736627 pinned=1
+threads=64 repeat=1 pool_start=0.024s wall=4.802s checksum=2360736627 pinned=1
+threads=64 repeat=2 pool_start=0.023s wall=4.838s checksum=2360736627 pinned=1
+threads=64 repeat=3 pool_start=0.023s wall=4.818s checksum=2360736627 pinned=1
+threads=64 repeat=4 pool_start=0.023s wall=4.796s checksum=2360736627 pinned=1
+== part 2: weak scaling, 128 runs per worker ==
+workers=1 repeat=0 pool_start=0.144s wall=20.121s checksum=911569190
+workers=1 repeat=1 pool_start=1.114s wall=20.108s checksum=911569190
+workers=1 repeat=2 pool_start=0.142s wall=20.120s checksum=911569190
+workers=1 repeat=3 pool_start=0.143s wall=20.122s checksum=911569190
+workers=1 repeat=4 pool_start=0.155s wall=20.115s checksum=911569190
+kernel ready in 0.141s (compiled or from cache)
+threads=1 repeat=0 pool_start=0.002s wall=20.109s checksum=911569190 pinned=1
+threads=1 repeat=1 pool_start=0.001s wall=20.116s checksum=911569190 pinned=1
+threads=1 repeat=2 pool_start=0.001s wall=20.149s checksum=911569190 pinned=1
+threads=1 repeat=3 pool_start=0.001s wall=20.133s checksum=911569190 pinned=1
+threads=1 repeat=4 pool_start=0.001s wall=20.134s checksum=911569190 pinned=1
+workers=2 repeat=0 pool_start=0.162s wall=20.164s checksum=1207138531
+workers=2 repeat=1 pool_start=0.142s wall=20.167s checksum=1207138531
+workers=2 repeat=2 pool_start=0.142s wall=20.139s checksum=1207138531
+workers=2 repeat=3 pool_start=0.155s wall=20.130s checksum=1207138531
+workers=2 repeat=4 pool_start=0.142s wall=20.130s checksum=1207138531
+kernel ready in 0.139s (compiled or from cache)
+threads=2 repeat=0 pool_start=0.002s wall=20.152s checksum=1207138531 pinned=1
+threads=2 repeat=1 pool_start=0.001s wall=20.160s checksum=1207138531 pinned=1
+threads=2 repeat=2 pool_start=0.001s wall=20.148s checksum=1207138531 pinned=1
+threads=2 repeat=3 pool_start=0.001s wall=20.157s checksum=1207138531 pinned=1
+threads=2 repeat=4 pool_start=0.001s wall=20.181s checksum=1207138531 pinned=1
+workers=4 repeat=0 pool_start=0.165s wall=20.316s checksum=3467075949
+workers=4 repeat=1 pool_start=0.146s wall=20.240s checksum=3467075949
+workers=4 repeat=2 pool_start=0.146s wall=20.248s checksum=3467075949
+workers=4 repeat=3 pool_start=0.159s wall=20.251s checksum=3467075949
+workers=4 repeat=4 pool_start=0.147s wall=20.186s checksum=3467075949
+kernel ready in 0.152s (compiled or from cache)
+threads=4 repeat=0 pool_start=0.003s wall=20.240s checksum=3467075949 pinned=1
+threads=4 repeat=1 pool_start=0.002s wall=20.184s checksum=3467075949 pinned=1
+threads=4 repeat=2 pool_start=0.002s wall=20.183s checksum=3467075949 pinned=1
+threads=4 repeat=3 pool_start=0.002s wall=20.200s checksum=3467075949 pinned=1
+threads=4 repeat=4 pool_start=0.002s wall=20.195s checksum=3467075949 pinned=1
+workers=8 repeat=0 pool_start=0.179s wall=20.346s checksum=2360736627
+workers=8 repeat=1 pool_start=0.150s wall=20.408s checksum=2360736627
+workers=8 repeat=2 pool_start=0.151s wall=20.454s checksum=2360736627
+workers=8 repeat=3 pool_start=0.163s wall=20.310s checksum=2360736627
+workers=8 repeat=4 pool_start=0.152s wall=20.392s checksum=2360736627
+kernel ready in 0.141s (compiled or from cache)
+threads=8 repeat=0 pool_start=0.005s wall=20.385s checksum=2360736627 pinned=1
+threads=8 repeat=1 pool_start=0.003s wall=20.487s checksum=2360736627 pinned=1
+threads=8 repeat=2 pool_start=0.003s wall=20.340s checksum=2360736627 pinned=1
+threads=8 repeat=3 pool_start=0.003s wall=20.362s checksum=2360736627 pinned=1
+threads=8 repeat=4 pool_start=0.003s wall=20.468s checksum=2360736627 pinned=1
+workers=16 repeat=0 pool_start=0.180s wall=20.453s checksum=3574365544
+workers=16 repeat=1 pool_start=0.165s wall=20.379s checksum=3574365544
+workers=16 repeat=2 pool_start=0.161s wall=20.373s checksum=3574365544
+workers=16 repeat=3 pool_start=0.185s wall=20.383s checksum=3574365544
+workers=16 repeat=4 pool_start=0.161s wall=20.390s checksum=3574365544
+kernel ready in 0.141s (compiled or from cache)
+threads=16 repeat=0 pool_start=0.009s wall=20.317s checksum=3574365544 pinned=1
+threads=16 repeat=1 pool_start=0.007s wall=20.381s checksum=3574365544 pinned=1
+threads=16 repeat=2 pool_start=0.006s wall=20.383s checksum=3574365544 pinned=1
+threads=16 repeat=3 pool_start=0.006s wall=20.396s checksum=3574365544 pinned=1
+threads=16 repeat=4 pool_start=0.006s wall=20.359s checksum=3574365544 pinned=1
+workers=32 repeat=0 pool_start=0.187s wall=20.742s checksum=1229190204
+workers=32 repeat=1 pool_start=0.194s wall=20.753s checksum=1229190204
+workers=32 repeat=2 pool_start=0.220s wall=20.762s checksum=1229190204
+workers=32 repeat=3 pool_start=0.224s wall=20.795s checksum=1229190204
+workers=32 repeat=4 pool_start=0.223s wall=20.741s checksum=1229190204
+kernel ready in 0.140s (compiled or from cache)
+threads=32 repeat=0 pool_start=0.019s wall=20.783s checksum=1229190204 pinned=1
+threads=32 repeat=1 pool_start=0.012s wall=20.782s checksum=1229190204 pinned=1
+threads=32 repeat=2 pool_start=0.012s wall=20.822s checksum=1229190204 pinned=1
+threads=32 repeat=3 pool_start=0.012s wall=20.781s checksum=1229190204 pinned=1
+threads=32 repeat=4 pool_start=0.012s wall=20.807s checksum=1229190204 pinned=1
+workers=64 repeat=0 pool_start=0.313s wall=36.576s checksum=1884406694
+workers=64 repeat=1 pool_start=0.311s wall=36.878s checksum=1884406694
+workers=64 repeat=2 pool_start=0.382s wall=36.444s checksum=1884406694
+workers=64 repeat=3 pool_start=0.333s wall=36.565s checksum=1884406694
+workers=64 repeat=4 pool_start=0.368s wall=36.755s checksum=1884406694
+kernel ready in 0.141s (compiled or from cache)
+threads=64 repeat=0 pool_start=0.034s wall=36.244s checksum=1884406694 pinned=1
+threads=64 repeat=1 pool_start=0.023s wall=36.149s checksum=1884406694 pinned=1
+threads=64 repeat=2 pool_start=0.023s wall=36.050s checksum=1884406694 pinned=1
+threads=64 repeat=3 pool_start=0.023s wall=36.168s checksum=1884406694 pinned=1
+threads=64 repeat=4 pool_start=0.023s wall=36.206s checksum=1884406694 pinned=1
+== part 3: operating-system counters at 32 workers (system time, context switches, page faults, peak memory) ==
+-- /usr/bin/time -v, pool, 32 workers --
+workers=32 repeat=0 pool_start=0.191s wall=5.329s checksum=2360736627
+	Command being timed: "python runner.py --workers 32 --repeats 1 --runs 1024 --steps 1000000 --instance toronto --data-dir ../data/toronto --toronto-name uta-s-92 --out /tmp/tmp.Eu7FixPeaF/os-pool.csv"
+	User time (seconds): 170.05
+	System time (seconds): 3.59
+	Percent of CPU this job got: 2868%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 165072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 61
+	Minor (reclaiming a frame) page faults: 1730576
+	Voluntary context switches: 24208
+	Involuntary context switches: 3657
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- /usr/bin/time -v, threads, 32 threads --
+kernel ready in 0.140s (compiled or from cache)
+threads=32 repeat=0 pool_start=0.019s wall=5.374s checksum=2360736627 pinned=1
+	Command being timed: "python run_threads.py --threads 32 --repeats 1 --runs 1024 --steps 1000000 --instance toronto --data-dir ../data/toronto --toronto-name uta-s-92 --out /tmp/tmp.Eu7FixPeaF/os-threads.csv"
+	User time (seconds): 166.16
+	System time (seconds): 2.40
+	Percent of CPU this job got: 2775%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2123628
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1278498
+	Voluntary context switches: 10333
+	Involuntary context switches: 259
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+node load at the end: 83.53 75.50 57.65
+done: ../results/threads-42327-*.csv
