@@ -1,0 +1,30 @@
+job=42234 node=julia date=2026-12-04T10:27:01+01:00
+python=Python 3.11.3 numpy=1.25.1
+allowed CPUs: 2
+Model name:                              AMD EPYC 9745 128-Core Processor
+node load: 141.50 137.31 117.87
+steps=100000 runs=8
+== Part 1: cProfile of one run (100000 steps, plain Python) ==
+         8651313 function calls (8651311 primitive calls) in 1.779 seconds
+
+   Ordered by: internal time
+   List reduced from 48 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    1.408    1.408    1.771    1.771 /home/pc81/ospc-lab1-a8/project/src/anneal_python.py:18(_anneal)
+  8651228    0.363    0.000    0.363    0.000 {built-in method builtins.abs}
+        1    0.004    0.004    0.004    0.004 /home/pc81/ospc-lab1-a8/project/src/core.py:146(make_stream)
+        8    0.003    0.000    0.003    0.000 {method 'tolist' of 'numpy.ndarray' objects}
+        1    0.001    0.001    1.775    1.775 /home/pc81/ospc-lab1-a8/project/src/anneal_python.py:46(anneal)
+        1    0.000    0.000    0.000    0.000 /home/pc81/ospc-lab1-a8/project/src/core.py:102(full_score)
+        1    0.000    0.000    0.000    0.000 /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/amd/zen4/software/Python/3.11.3-GCCcore-12.3.0/lib/python3.11/contextlib.py:78(inner)
+        2    0.000    0.000    0.000    0.000 {built-in method numpy.arange}
+
+
+
+== Part 2: serial vs parallelisable share of a batch of 8 runs ==
+serial   : load 0.0276 s + clash-free start 0.0028 s = 0.0304 s
+parallel : streams 0.0106 s + anneal 3.5435 s = 3.5541 s
+serial fraction s = 0.008481   parallel fraction p = 0.991519
+(one run: 0.444 s; the serial part is paid once per batch, so s shrinks as runs grow)
+done: ../results/profile-42234.txt
