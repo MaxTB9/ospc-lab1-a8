@@ -1,0 +1,23 @@
+== Part 1: cProfile of one run (100000 steps, plain Python) ==
+         8651302 function calls (8651300 primitive calls) in 1.874 seconds
+
+   Ordered by: internal time
+   List reduced from 44 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    1.312    1.312    1.868    1.868 /Users/antalmate/Desktop/ospc_project/project/src/anneal_python.py:18(_anneal)
+  8651228    0.556    0.000    0.556    0.000 {built-in method builtins.abs}
+        1    0.003    0.003    0.003    0.003 /Users/antalmate/Desktop/ospc_project/project/src/core.py:146(make_stream)
+        8    0.002    0.000    0.002    0.000 {method 'tolist' of 'numpy.ndarray' objects}
+        1    0.001    0.001    1.871    1.871 /Users/antalmate/Desktop/ospc_project/project/src/anneal_python.py:46(anneal)
+        1    0.000    0.000    0.000    0.000 /Users/antalmate/Desktop/ospc_project/project/src/core.py:102(full_score)
+        2    0.000    0.000    0.000    0.000 {built-in method numpy.array}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+
+
+== Part 2: serial vs parallelisable share of a batch of 4 runs ==
+serial   : load 0.0411 s + clash-free start 0.0023 s = 0.0434 s
+parallel : streams 0.0116 s + anneal 2.0614 s = 2.0730 s
+serial fraction s = 0.020514   parallel fraction p = 0.979486
+(one run: 0.518 s; the serial part is paid once per batch, so s shrinks as runs grow)
