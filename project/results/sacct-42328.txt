@@ -1,0 +1,4 @@
+JobID               NodeList  AllocCPUS     ReqMem    Elapsed   TotalCPU     MaxRSS      State 
+------------ --------------- ---------- ---------- ---------- ---------- ---------- ---------- 
+42328                fortran         64        16G   00:20:08   03:57:35             COMPLETED 
+42328.batch          fortran         64              00:20:08   03:57:35   9339940K  COMPLETED 
