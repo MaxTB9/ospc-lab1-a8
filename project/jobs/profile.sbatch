@@ -19,6 +19,11 @@
 set -euo pipefail
 module load numba/0.58.1-foss-2023a
 
+# One level of parallelism only (lecture 17): the workers are processes, so every library
+# runs with one thread. runner.py also sets these in Python; here they are printed too.
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+echo "thread variables: OMP_NUM_THREADS=$OMP_NUM_THREADS OPENBLAS_NUM_THREADS=$OPENBLAS_NUM_THREADS MKL_NUM_THREADS=$MKL_NUM_THREADS NUMBA_NUM_THREADS=$NUMBA_NUM_THREADS"
+
 STEPS=${STEPS:-100000}
 RUNS=${RUNS:-8}
 
