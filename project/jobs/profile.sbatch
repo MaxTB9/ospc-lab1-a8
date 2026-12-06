@@ -19,6 +19,9 @@
 set -euo pipefail
 module load numba/0.58.1-foss-2023a
 
+# Count the allowed CPUs BEFORE OMP_NUM_THREADS is set: GNU nproc obeys that variable
+# and would print 1.
+NCPU=$(nproc)
 # One level of parallelism only (lecture 17): the workers are processes, so every library
 # runs with one thread. runner.py also sets these in Python; here they are printed too.
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
@@ -32,7 +35,7 @@ OUT="../results/profile-${SLURM_JOB_ID:-local}.txt"
 
 echo "job=${SLURM_JOB_ID:-none} node=$(hostname) date=$(date -Is)"
 echo "python=$(python3 --version 2>&1) numpy=$(python3 -c 'import numpy; print(numpy.__version__)')"
-echo "allowed CPUs: $(nproc)"
+echo "allowed CPUs: $NCPU"
 lscpu | grep -E "Model name"
 echo "node load: $(cut -d' ' -f1-3 /proc/loadavg)"
 echo "steps=$STEPS runs=$RUNS"

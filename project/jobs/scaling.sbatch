@@ -28,6 +28,9 @@
 set -euo pipefail
 module load numba/0.58.1-foss-2023a
 
+# Count the allowed CPUs BEFORE OMP_NUM_THREADS is set: GNU nproc obeys that variable
+# and would print 1.
+NCPU=$(nproc)
 # One level of parallelism only (lecture 17): the workers are processes, so every library
 # runs with one thread. runner.py also sets these in Python; here they are printed too.
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
@@ -49,14 +52,14 @@ WLIST=$(echo "$WORKERS" | tr ' ' ',')
 
 echo "job=${SLURM_JOB_ID:-none} node=$(hostname) date=$(date -Is)"
 echo "python=$(python3 --version 2>&1) numba=$(python3 -c 'import numba; print(numba.__version__)')"
-echo "allowed CPUs: $(nproc), affinity: $(taskset -cp $$ | cut -d: -f2)"
+echo "allowed CPUs: $NCPU, affinity: $(taskset -cp $$ | cut -d: -f2)"
 # Real cores or hyperthreads? Siblings of CPU n are n+256 on these nodes, so a CPU list
 # with both n and n+256 holds hardware threads; the CSV column cores_used counts cores.
 lscpu | grep -E "Model name|^Thread|^Core|^Socket|^CPU\(s\):"
 echo "workers=$WLIST repeats=$REPEATS runs=$RUNS steps=$STEPS schedule=$SCHEDULE chunk=$CHUNK instance=$INSTANCE"
 echo "node load: $(cut -d' ' -f1-3 /proc/loadavg) ($(uptime | sed 's/.*, *\([0-9]* users\).*/\1/'))"
 for w in $WORKERS; do
-  if [ "$w" -gt "$(nproc)" ]; then echo "WARNING: $w workers but only $(nproc) CPUs" >&2; fi
+  if [ "$w" -gt "$NCPU" ]; then echo "WARNING: $w workers but only $NCPU CPUs" >&2; fi
 done
 
 # Prime the Numba cache once, so the first batch does not pay for all workers compiling.
