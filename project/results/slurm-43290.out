@@ -1,0 +1,52 @@
+thread variables: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+job=43290 node=fortran date=2026-12-06T15:36:52+01:00
+python=Python 3.11.3 numba=0.58.1
+allowed CPUs: 64, affinity:  23,34-36,38,40,44-49,77-96,279,290-292,294,296,300-305,333-352
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+workers=0,1,2,4,8,16,32,64 repeats=5 runs=4096 steps=1500000 schedule=dynamic chunk=1 instance=toronto
+node load: 12.30 18.08 23.58 (0 users)
+workers=0 repeat=0 pool_start=0.000s wall=929.844s checksum=4081129193
+workers=0 repeat=1 pool_start=0.000s wall=938.142s checksum=4081129193
+workers=0 repeat=2 pool_start=0.000s wall=915.711s checksum=4081129193
+workers=0 repeat=3 pool_start=0.000s wall=900.831s checksum=4081129193
+workers=0 repeat=4 pool_start=0.000s wall=899.372s checksum=4081129193
+workers=1 repeat=0 pool_start=0.005s wall=902.086s checksum=4081129193
+workers=1 repeat=1 pool_start=0.004s wall=901.287s checksum=4081129193
+workers=1 repeat=2 pool_start=0.004s wall=900.916s checksum=4081129193
+workers=1 repeat=3 pool_start=0.004s wall=902.043s checksum=4081129193
+workers=1 repeat=4 pool_start=0.004s wall=900.146s checksum=4081129193
+workers=2 repeat=0 pool_start=0.006s wall=454.491s checksum=4081129193
+workers=2 repeat=1 pool_start=0.008s wall=454.533s checksum=4081129193
+workers=2 repeat=2 pool_start=0.006s wall=453.735s checksum=4081129193
+workers=2 repeat=3 pool_start=0.005s wall=449.826s checksum=4081129193
+workers=2 repeat=4 pool_start=0.005s wall=449.463s checksum=4081129193
+workers=4 repeat=0 pool_start=0.008s wall=225.193s checksum=4081129193
+workers=4 repeat=1 pool_start=0.006s wall=225.288s checksum=4081129193
+workers=4 repeat=2 pool_start=0.006s wall=225.065s checksum=4081129193
+workers=4 repeat=3 pool_start=0.007s wall=225.555s checksum=4081129193
+workers=4 repeat=4 pool_start=0.010s wall=229.467s checksum=4081129193
+workers=8 repeat=0 pool_start=0.019s wall=117.275s checksum=4081129193
+workers=8 repeat=1 pool_start=0.020s wall=116.928s checksum=4081129193
+workers=8 repeat=2 pool_start=0.021s wall=117.613s checksum=4081129193
+workers=8 repeat=3 pool_start=0.020s wall=117.968s checksum=4081129193
+workers=8 repeat=4 pool_start=0.020s wall=117.616s checksum=4081129193
+workers=16 repeat=0 pool_start=0.038s wall=58.677s checksum=4081129193
+workers=16 repeat=1 pool_start=0.021s wall=58.709s checksum=4081129193
+workers=16 repeat=2 pool_start=0.022s wall=58.878s checksum=4081129193
+workers=16 repeat=3 pool_start=0.040s wall=58.884s checksum=4081129193
+workers=16 repeat=4 pool_start=0.039s wall=58.695s checksum=4081129193
+workers=32 repeat=0 pool_start=0.034s wall=29.176s checksum=4081129193
+workers=32 repeat=1 pool_start=0.030s wall=28.628s checksum=4081129193
+workers=32 repeat=2 pool_start=0.032s wall=28.526s checksum=4081129193
+workers=32 repeat=3 pool_start=0.031s wall=28.580s checksum=4081129193
+workers=32 repeat=4 pool_start=0.033s wall=28.624s checksum=4081129193
+workers=64 repeat=0 pool_start=0.061s wall=25.121s checksum=4081129193
+workers=64 repeat=1 pool_start=0.060s wall=25.078s checksum=4081129193
+workers=64 repeat=2 pool_start=0.062s wall=24.995s checksum=4081129193
+workers=64 repeat=3 pool_start=0.059s wall=24.801s checksum=4081129193
+workers=64 repeat=4 pool_start=0.062s wall=24.596s checksum=4081129193
+done: ../results/scaling-43290.csv
