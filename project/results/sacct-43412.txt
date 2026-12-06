@@ -1,0 +1,4 @@
+JobID           JobName  Partition  AllocCPUS    Elapsed      State     MaxRSS        NodeList 
+------------ ---------- ---------- ---------- ---------- ---------- ---------- --------------- 
+43412        ospc-sche+        cpu         32   00:01:37  COMPLETED                    fortran 
+43412.batch       batch                    32   00:01:37  COMPLETED   2282524K         fortran 

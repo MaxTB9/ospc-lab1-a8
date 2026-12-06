@@ -1,0 +1,49 @@
+thread variables: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+job=43412 node=fortran date=2026-12-06T23:22:31+01:00
+python=Python 3.11.3 numba=0.58.1
+allowed CPUs: 32, affinity:  11,24-38,267,280-294
+workers=16 chunks=1 2 4 8 16 32 repeats=5 runs=512 steps=1000000 patience=20000 instance=toronto
+node load: 4.78 4.81 4.42
+== static ==
+workers=16 repeat=0 pool_start=0.122s wall=2.655s checksum=1425201845
+workers=16 repeat=1 pool_start=0.123s wall=2.657s checksum=1425201845
+workers=16 repeat=2 pool_start=0.123s wall=2.657s checksum=1425201845
+workers=16 repeat=3 pool_start=0.123s wall=2.656s checksum=1425201845
+workers=16 repeat=4 pool_start=0.123s wall=2.654s checksum=1425201845
+== dynamic, chunk 1 ==
+workers=16 repeat=0 pool_start=0.124s wall=2.300s checksum=1425201845
+workers=16 repeat=1 pool_start=0.126s wall=2.302s checksum=1425201845
+workers=16 repeat=2 pool_start=0.124s wall=2.300s checksum=1425201845
+workers=16 repeat=3 pool_start=0.124s wall=2.298s checksum=1425201845
+workers=16 repeat=4 pool_start=0.124s wall=2.301s checksum=1425201845
+== dynamic, chunk 2 ==
+workers=16 repeat=0 pool_start=0.124s wall=2.343s checksum=1425201845
+workers=16 repeat=1 pool_start=0.126s wall=2.341s checksum=1425201845
+workers=16 repeat=2 pool_start=0.123s wall=2.341s checksum=1425201845
+workers=16 repeat=3 pool_start=0.123s wall=2.338s checksum=1425201845
+workers=16 repeat=4 pool_start=0.122s wall=2.346s checksum=1425201845
+== dynamic, chunk 4 ==
+workers=16 repeat=0 pool_start=0.122s wall=2.412s checksum=1425201845
+workers=16 repeat=1 pool_start=0.126s wall=2.409s checksum=1425201845
+workers=16 repeat=2 pool_start=0.125s wall=2.408s checksum=1425201845
+workers=16 repeat=3 pool_start=0.125s wall=2.413s checksum=1425201845
+workers=16 repeat=4 pool_start=0.124s wall=2.419s checksum=1425201845
+== dynamic, chunk 8 ==
+workers=16 repeat=0 pool_start=0.127s wall=2.466s checksum=1425201845
+workers=16 repeat=1 pool_start=0.126s wall=2.466s checksum=1425201845
+workers=16 repeat=2 pool_start=0.126s wall=2.469s checksum=1425201845
+workers=16 repeat=3 pool_start=0.137s wall=2.476s checksum=1425201845
+workers=16 repeat=4 pool_start=0.123s wall=2.472s checksum=1425201845
+== dynamic, chunk 16 ==
+workers=16 repeat=0 pool_start=0.122s wall=2.554s checksum=1425201845
+workers=16 repeat=1 pool_start=0.124s wall=2.535s checksum=1425201845
+workers=16 repeat=2 pool_start=0.126s wall=2.554s checksum=1425201845
+workers=16 repeat=3 pool_start=0.124s wall=2.548s checksum=1425201845
+workers=16 repeat=4 pool_start=0.125s wall=2.550s checksum=1425201845
+== dynamic, chunk 32 ==
+workers=16 repeat=0 pool_start=0.124s wall=2.658s checksum=1425201845
+workers=16 repeat=1 pool_start=0.123s wall=2.663s checksum=1425201845
+workers=16 repeat=2 pool_start=0.123s wall=2.660s checksum=1425201845
+workers=16 repeat=3 pool_start=0.124s wall=2.663s checksum=1425201845
+workers=16 repeat=4 pool_start=0.124s wall=2.674s checksum=1425201845
+done: ../results/schedule-43412.csv
