@@ -1,0 +1,13 @@
+<!-- Claude (Anthropic) drafted a first version of this section (about 275 words) from our result files; Máté used it for inspiration and wrote his own version, checked every number against results/scaling-30974.csv, and used an AI tool to check grammar and clarity. Main prompt to Claude: "Draft my report section (about 250 words): parallel design and justification, the process pool, the sequential baseline, the measured pool start time, and static vs dynamic scheduling, using only numbers from our result files and [pending, job X] where a number is not measured yet." Owned by Máté. -->
+
+## Parallel design and justification (Máté)
+
+**Workload and queue.** Since the workload consists of independent annealing runs, we use a queue of run IDs where idle workers grab the next available task. Each run seeds its random numbers from its run ID. Therefore results remain identical regardless of worker count, scheduling, or chunk size. This gives the same final timetable checksum for the same runs in every job.
+
+**Process pool.** Because the Python wrapper around each run holds the GIL, we start with multiprocessing. Workers spin up once, inherit the problem instance via fork, and are pinned one per physical core before using hardware-thread siblings. Underlying libraries run single-threaded to maintain a single level of parallelism. We measure pure pool overhead by subtracting a no-pool sequential baseline (`workers=0`) from a one-worker pool, and we time startup from first process launch until all workers are ready. On the toy instance (job 30974), startup grew from 0.12 s at 2 workers to 0.27 s at 64, while fixed serial work (loading and clash-free initialization) took just 0.021 s (about 0.06% of the baseline), suggesting that the rising serial fraction comes mostly from pool overhead rather than a true serial bottleneck. On Toronto: [pending, job 43290: sequential, one-worker pool and pool start].
+
+**Scheduling.** Static scheduling assigns each worker one block upfront; dynamic scheduling pulls chunks from a shared queue. Because they only differ when run lengths vary, runs can stop early after `patience` steps without improvement, and we track imbalance (busiest worker time over mean time). [pending, schedule job: result on Toronto and best chunk size.]
+
+**Data movement.** Only run IDs enter the queue, and a small result returns per run. Our threaded approach is covered in Max's section.
+
+<!-- Sources: results/scaling-30974.csv (pool_start_s median 0.121 s at 2 workers, 0.269 s at 64; load_s 0.0188 s + prepare_s 0.0021 s; compute_wall_s median 36.887 s at 1 worker); src/runner.py (run_batch, run_sequential, pin_order, schedule and chunk options). Toronto numbers: pending job 43290 and the schedule job. -->
