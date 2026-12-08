@@ -1,0 +1,28 @@
+Written with Claude Code (Anthropic). Main prompt: "I'm Niko, Person 4 (tests, OS evidence, README run guide)... Read project/tasks/niko.md and give me my task list and the first step." Reviewed and owned by Nikolozi (Person 4).
+
+Node evidence for job 43290 (final strong scaling on Toronto, 6 Dec 2026)
+Collected 8 Dec 2026 by Person 4.
+
+== 1. sacct ==
+$ sacct -j 43290 --format=JobID,NodeList,AllocCPUS,ReqMem,Elapsed,TotalCPU,MaxRSS,State   (saved in results/sacct-43290.txt)
+JobID               NodeList  AllocCPUS     ReqMem    Elapsed   TotalCPU     MaxRSS      State
+------------ --------------- ---------- ---------- ---------- ---------- ---------- ----------
+43290                fortran         64        16G   03:47:16   11:07:07             COMPLETED
+43290.batch          fortran         64              03:47:16   11:07:07   8437932K  COMPLETED
+
+Allowed CPUs / affinity (results/slurm-43290.out): 64 CPUs, 23,34-36,38,40,44-49,77-96,279,290-292,294,296,300-305,333-352
+Node load at the start: 12.30 18.08 23.58 (0 users)
+Thread variables: OMP, OPENBLAS, MKL and NUMBA _NUM_THREADS all 1.
+
+== 2. lscpu of node fortran (the lines the job prints, results/slurm-43290.out) ==
+Model name:             AMD EPYC 9755 128-Core Processor
+Thread(s) per core:     2
+Core(s) per socket:     128
+Socket(s):              2
+
+== 3. CPU efficiency = TotalCPU / (Elapsed x AllocCPUS) ==
+40027 s / (13636 s x 64) = 4.6 %   (TotalCPU 11:07:07, Elapsed 03:47:16)
+Low because the job runs 0, 1, 2, ... 64 workers one after another on 64 CPUs: on average 2.9 CPUs are busy.
+
+== 4. Real cores or hyperthreads? ==
+64 CPUs = 32 physical cores x 2 hardware threads: every CPU N below 256 comes with its sibling N+256.
