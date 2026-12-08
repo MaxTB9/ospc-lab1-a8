@@ -1,0 +1,13 @@
+ok test_numba_fixed_mode_is_valid
+ok test_versions_make_the_same_moves
+ok test_sequential_equals_pool
+ok test_toronto_versions_make_the_same_moves
+ok test_toronto_anchor
+ok test_threads_equal_sequential
+ok test_toronto_threads_equal_sequential
+ok test_threads_equal_serial
+ok test_threads_equal_pool
+ok test_cluster_anchor
+ok test_patience
+ok test_int64_graph_same_result
+ok test_private_copies_same_result
