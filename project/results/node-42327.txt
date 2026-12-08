@@ -1,0 +1,33 @@
+Written with Claude Code (Anthropic). Main prompt: "I'm Niko, Person 4 (tests, OS evidence, README run guide)... Read project/tasks/niko.md and give me my task list and the first step." Reviewed and owned by Nikolozi (Person 4).
+
+Node evidence for job 42327 (pool vs threads on Toronto, strong and weak scaling, 4 Dec 2026)
+Collected 8 Dec 2026 by Person 4.
+
+== 1. sacct ==
+$ sacct -j 42327 --format=JobID,NodeList,AllocCPUS,ReqMem,Elapsed,TotalCPU,MaxRSS,State   (saved in results/sacct-42327.txt)
+JobID               NodeList  AllocCPUS     ReqMem    Elapsed   TotalCPU     MaxRSS      State
+------------ --------------- ---------- ---------- ---------- ---------- ---------- ----------
+42327                haskell         64        16G   02:04:41   13:02:37             PREEMPTED
+42327.batch          haskell         64              02:04:42   13:02:37  10763292K  CANCELLED
+42327                fortran         64        16G   01:43:34   14:06:39             COMPLETED
+42327.batch          fortran         64              01:43:34   14:06:39  10319584K  COMPLETED
+
+A first attempt on haskell was PREEMPTED after 02:04:41; only the rerun on fortran produced the results.
+
+Allowed CPUs / affinity (results/slurm-42327.out): 64 CPUs, 35,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,291,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382
+Node load at the start: 165.48 166.48 140.60
+Thread variables: OMP, OPENBLAS, MKL and NUMBA _NUM_THREADS all 1.
+
+== 2. lscpu of node fortran (the lines the job prints, results/slurm-42327.out) ==
+Model name:             AMD EPYC 9755 128-Core Processor
+Thread(s) per core:     2
+Core(s) per socket:     128
+Socket(s):              2
+
+== 3. CPU efficiency = TotalCPU / (Elapsed x AllocCPUS) ==
+50799 s / (6214 s x 64) = 12.8 %   (TotalCPU 14:06:39, Elapsed 01:43:34)
+Low because the job runs the worker counts (1 to 64) one after another on 64 CPUs: on average only 8.2 CPUs are busy.
+At 32 workers the work itself is CPU-bound (os-toronto.txt: 2868 % pool, 2775 % threads).
+
+== 4. Real cores or hyperthreads? ==
+64 CPUs = 32 physical cores x 2 hardware threads: every CPU N below 256 comes with its sibling N+256.
