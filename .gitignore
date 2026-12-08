@@ -4,3 +4,5 @@ __pycache__/
 *.npy
 *.part
 .venv/
+# Toronto benchmark data: downloaded, never committed
+project/data/
