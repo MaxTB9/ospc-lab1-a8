@@ -1,0 +1,28 @@
+Written with Claude Code (Anthropic). Main prompt: "I'm Niko, Person 4 (tests, OS evidence, README run guide)... Read project/tasks/niko.md and give me my task list and the first step." Reviewed and owned by Nikolozi (Person 4).
+
+Node evidence for job 43407 (Python / NumPy / Numba race on Toronto, 6 Dec 2026)
+Collected 8 Dec 2026 by Person 4.
+
+== 1. sacct ==
+$ sacct -j 43407 --format=JobID,NodeList,AllocCPUS,ReqMem,Elapsed,TotalCPU,MaxRSS,State   (saved in results/sacct-43407.txt)
+JobID               NodeList  AllocCPUS     ReqMem    Elapsed   TotalCPU     MaxRSS      State
+------------ --------------- ---------- ---------- ---------- ---------- ---------- ----------
+43407                fortran          2         4G   00:28:06  28:04.192             COMPLETED
+43407.batch          fortran          2              00:28:06  28:04.192    211160K  COMPLETED
+
+Allowed CPUs / affinity (results/slurm-43407.out): 2 CPUs, 10,266
+Node load at the start: 2.46 3.15 3.64
+Thread variables: OMP, OPENBLAS, MKL and NUMBA _NUM_THREADS all 1.
+
+== 2. lscpu of node fortran (the lines the job prints, results/slurm-43407.out) ==
+Model name:             AMD EPYC 9755 128-Core Processor
+Thread(s) per core:     2
+Core(s) per socket:     128
+Socket(s):              2
+
+== 3. CPU efficiency = TotalCPU / (Elapsed x AllocCPUS) ==
+1684.192 s / (1686 s x 2) = 49.9 %   (TotalCPU 28:04.192, Elapsed 00:28:06)
+50 % of 2 CPUs: one process keeps one hardware thread busy all the time; its sibling stays idle.
+
+== 4. Real cores or hyperthreads? ==
+2 CPUs = 1 physical core x 2 hardware threads: every CPU N below 256 comes with its sibling N+256.
