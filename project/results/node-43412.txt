@@ -1,0 +1,26 @@
+Written with Claude Code (Anthropic). Main prompt: "I'm Niko, Person 4 (tests, OS evidence, README run guide)... Read project/tasks/niko.md and give me my task list and the first step." Reviewed and owned by Nikolozi (Person 4).
+
+Node evidence for job 43412 (schedule experiment (dynamic, chunk 1 to 32, 16 workers), 6 Dec 2026)
+Collected 8 Dec 2026 by Person 4.
+
+== 1. sacct ==
+$ sacct -j 43412 --format=JobID,NodeList,AllocCPUS,ReqMem,Elapsed,TotalCPU,MaxRSS,State   (output on the cluster, 8 Dec)
+JobID               NodeList  AllocCPUS     ReqMem    Elapsed   TotalCPU     MaxRSS      State
+------------ --------------- ---------- ---------- ---------- ---------- ---------- ----------
+43412                fortran         32        16G   00:01:37  22:07.291             COMPLETED
+43412.batch          fortran         32              00:01:37  22:07.291   2282524K  COMPLETED
+
+Allowed CPUs / affinity (results/slurm-43412.out): 32 CPUs, 11,24-38,267,280-294
+Node load at the start: 4.78 4.81 4.42
+Thread variables: OMP, OPENBLAS, MKL and NUMBA _NUM_THREADS all 1.
+
+== 2. lscpu of node fortran ==
+This job does not print lscpu; same node as job 43290, see node-43290.txt.
+
+== 3. CPU efficiency = TotalCPU / (Elapsed x AllocCPUS) ==
+1327.291 s / (97 s x 32) = 42.8 %   (TotalCPU 22:07.291, Elapsed 00:01:37)
+16 workers on 32 CPUs, so at most about 50 % is expected; on average 13.7 CPUs are busy. The 35 timed runs add up
+to 87 of the 97 s.
+
+== 4. Real cores or hyperthreads? ==
+32 CPUs = 16 physical cores x 2 hardware threads: every CPU N below 256 comes with its sibling N+256.
