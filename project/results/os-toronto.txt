@@ -1,0 +1,20 @@
+Written with Claude Code (Anthropic). Main prompt: "I'm Niko, Person 4 (tests, OS evidence, README run guide)... Read project/tasks/niko.md and give me my task list and the first step." Reviewed and owned by Nikolozi (Person 4).
+
+OS behaviour on Toronto (uta-s-92), /usr/bin/time -v, node fortran
+Sources: results/slurm-42327.out (part 3) and results/slurm-43408.out.
+
+                     pool 32 (42327)  threads 32 (42327)    Python 1 (43408)
+CPU got                        2868%               2775%                 99%
+user s                        170.05              166.16             1144.85
+system s                        3.59                2.40                1.57
+wall                         0:06.05             0:06.07            19:06.64
+max RSS KB                    165072             2123628              235488
+voluntary cs                   24208               10333                1986
+involuntary cs                  3657                 259                3805
+system share                   2.1 %               1.4 %               0.1 %
+
+- CPU-bound: system time is at most about 2 % of the CPU time; the rest is our own code.
+- 32 workers got about 28 to 29 CPUs' worth of time (2868 % and 2775 %); one Python process got 99 %.
+- Threads had fewer context switches than the pool (10333 vs 24208 voluntary).
+- Max RSS is the largest single process, not a sum: for the pool one worker or the parent, for threads the
+  one process that holds all 32 threads.

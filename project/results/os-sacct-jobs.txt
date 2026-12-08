@@ -28,3 +28,27 @@ $ sacct -j 31059 --format=JobID,NodeList,AllocCPUS,Elapsed,TotalCPU,MaxRSS,State
 Whole-job efficiency 16.608 / (10 s x 8 CPUs) = 0.21 (Elapsed is rounded to whole seconds): low
 because the job runs 1, 2 and 4 workers one after another on 8 CPUs, as in the larger jobs.
 The 6 rows of scaling-31059.csv all have checksum 3230756977.
+
+Written with Claude Code (Anthropic). Main prompt: "I'm Niko, Person 4 (tests, OS evidence, README run guide)... Read project/tasks/niko.md and give me my task list and the first step." Reviewed and owned by Nikolozi (Person 4).
+Added 8 Dec 2026: the final jobs. Efficiency and readings in node-<job>.txt.
+$ sacct -j <job> --format=JobID,NodeList,AllocCPUS,ReqMem,Elapsed,TotalCPU,MaxRSS,State
+JobID               NodeList  AllocCPUS     ReqMem    Elapsed   TotalCPU     MaxRSS      State
+------------ --------------- ---------- ---------- ---------- ---------- ---------- ----------
+42327                haskell         64        16G   02:04:41   13:02:37             PREEMPTED
+42327.batch          haskell         64              02:04:42   13:02:37  10763292K  CANCELLED
+42327                fortran         64        16G   01:43:34   14:06:39             COMPLETED
+42327.batch          fortran         64              01:43:34   14:06:39  10319584K  COMPLETED
+42328                fortran         64        16G   00:20:08   03:57:35             COMPLETED
+42328.batch          fortran         64              00:20:08   03:57:35   9339940K  COMPLETED
+42455                fortran         64        16G   01:09:15   01:31:58             COMPLETED
+42455.batch          fortran         64              01:09:15   01:31:58    414224K  COMPLETED
+43290                fortran         64        16G   03:47:16   11:07:07             COMPLETED
+43290.batch          fortran         64              03:47:16   11:07:07   8437932K  COMPLETED
+43407                fortran          2         4G   00:28:06  28:04.192             COMPLETED
+43407.batch          fortran          2              00:28:06  28:04.192    211160K  COMPLETED
+43408                fortran          2         4G   00:19:07  19:06.695             COMPLETED
+43408.batch          fortran          2              00:19:07  19:06.695    205556K  COMPLETED
+43412                fortran         32        16G   00:01:37  22:07.291             COMPLETED
+43412.batch          fortran         32              00:01:37  22:07.291   2282524K  COMPLETED
+43433                fortran          2         4G   00:00:04  00:02.968             COMPLETED
+43433.batch          fortran          2              00:00:04  00:02.968          0  COMPLETED
