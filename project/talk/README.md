@@ -2,7 +2,7 @@
 
 # Numba teaching example for the talk
 
-`numba_example.py` teaches Numba on our own solver, not on a toy function. It is the worked example of the teaching part (slide 8). It uses only existing code from `src/` and changes nothing there.
+`numba_example.py` teaches Numba on our own solver, not on a toy function. It is the worked example of the teaching part (page 7 of the final deck, "four steps and one trap"; its output is on backup page 20). It uses only existing code from `src/` and changes nothing there.
 
 It runs one annealing run (the toy instance from `core.py`: 200 exams, 1,000 students, 20 slots; run 0, 200,000 moves) three times on the same random-number stream:
 
