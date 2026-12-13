@@ -16,6 +16,7 @@
 | `results/` | Raw timing CSVs, one row per run: version, workers, problem size, repeat, phase times, node, job ID, date | Renata |
 | `analysis/` | The notebook that makes every table and plot from `results/` | Renata |
 | `report/` | Report drafts, slides, AI-use log | Abdelaziz edits, everyone writes their section |
+| `talk/` | The Numba teaching example of the talk, run from `project/` ([`talk/README.md`](talk/README.md)) | Maximiliano |
 
 Large data (the Toronto files) stays out of Git: download it on the cluster with the script in `src/`.
 

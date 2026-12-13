@@ -142,3 +142,13 @@ Compare timings only within one environment. Every job sets `OMP_NUM_THREADS`, `
 - Your JupyterLab terminal runs inside a Slurm job, so use `sbatch`, not `srun`, to reach other nodes.
 - An output file read right after `sbatch` may be an old one: wait for the job, or use `sbatch --wait`.
 - Other users share the nodes, which changes timings; every result records the node and its load.
+
+## 10. The Numba example of the talk
+
+`talk/numba_example.py` runs one annealing run of our solver in plain Python and with Numba on the toy instance, shows the first (compiling) and the second Numba call, and checks that all give the same timetable. It takes a few seconds:
+
+```bash
+/data/software/envs/ospc/bin/python talk/numba_example.py
+```
+
+What it shows and an example output: [`project/talk/README.md`](project/talk/README.md).
