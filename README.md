@@ -95,6 +95,10 @@ Job 42327 was preempted once and rerun by Slurm, and its CSVs hold both attempts
 
 **Plots and tables:** open `analysis/scaling.ipynb` in JupyterLab and run all cells. It reads the committed result files of the jobs above and writes the PNGs into `analysis/`.
 
+**Instance table:** the 13 Toronto instances (slots, exams, students, enrolments, conflict density, clash-free start) are in `project/results/toronto-instances.csv`, made by `src/instance_table.py` from the Toronto data.
+
+**Report:** the members' sections are in `project/report/` (`section-*.md`, figure captions in `captions-renata.md`), and the AI-use log is `project/report/ai-log.md`.
+
 ## 6. Options
 
 `src/runner.py` (process pool): `--workers 1,2,4` (`0` = sequential run, no pool), `--repeats`, `--runs`, `--steps`, `--patience`, `--schedule static|dynamic`, `--chunk`, `--instance toy|generated|toronto`, `--exams`, `--students`, `--slots` (generated), `--data-dir`, `--toronto-name` (default `uta-s-92`), `--download` (fetches the Toronto data, needs internet), `--out`. `src/run_threads.py` takes `--threads` instead of `--workers`.
