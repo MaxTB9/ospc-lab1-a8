@@ -1,22 +1,3 @@
-### Abdelaziz — Toronto Data Loader
-
-Tool: ChatGPT (OpenAI)
-
-Prompt: "Help build and improve a Toronto exam-timetabling benchmark downloader and loader using the project's core.py contract, and debug download, indentation and dataset filename problems."
-
-File: project/src/data.py
-
-Validation: Downloaded Toronto Version II, loaded uta-s-92 with 638 exams and 21,329 students, confirmed int32 arrays, and obtained a zero-clash starting timetable.### Abdelaziz — Instance Generator (13 November 2026)
-
-Tool: ChatGPT (OpenAI)
-
-Prompt: "Help me structure code for an exam-timetabling instance generator using NumPy and the project's instance_from_students contract, correct the code and improve its expression."
-
-File: src/generator.py
-
-Purpose: Generate synthetic exam-timetabling instances of different sizes.
-
-Validation: Tested different problem sizes, reproducibility, and clash-free timetable initialization.
 # AI-use log
 
 One entry per piece of AI-assisted code: date, who, tool, file, the main prompt, and how it was checked.
@@ -95,3 +76,7 @@ One entry per piece of AI-assisted code: date, who, tool, file, the main prompt,
 | 13 Dec 2026 | Maximiliano | Claude (Anthropic) | `report/section-max.md` | Filled the race placeholder: "Add the race numbers to my section." | Medians recomputed from `results/race-43407.csv` before adding (5,702.0, 5,304.2 and 146.0 ns per move; first call 0.281 s, second 0.0007 s); all matched the talk register |
 | 14 Dec 2026 | Nikolozi | Claude Code (Anthropic) | fresh-clone test of the README; `report/section-person4.md` | "ok these are what we gotta do" (the final README test) | Nikolozi ran the commands on the cluster, node julia: 13 tests ok, jobs 45744–45750 all COMPLETED with matching checksums; the notebook code cells ran without errors under the course Python (the terminal has no `jupyter` command), not in JupyterLab |
 | 14 Dec 2026 | Máté | Claude (Anthropic) | `jobs/` scripts (note for the AI acknowledgement: where AI helped and was corrected) | Helped: drafting `src/runner.py`, the job scripts and parts of `report/section-mate.md`. Corrected: (1) after the AI added the thread variables to the job scripts, `nproc` reported 1 CPU and gave a false warning; fixed by counting CPUs before setting them. (2) The AI first planned a whole-node job (`--exclusive`) with 128 workers, over the 64-CPU limit per student; replaced by explicit CPUs and at most 64 workers. | (1) Seen in test job 43287, fix confirmed by test job 43289. (2) Checked against the limits in the course brief. |
+| 13 Nov 2026 | Abdelaziz | ChatGPT (OpenAI) | `src/generator.py` | "Help me structure code for an exam-timetabling instance generator using NumPy and the project's instance_from_students contract, correct the code and improve its expression." | Tested different problem sizes, reproducibility, and clash-free timetable initialization |
+| 16 Nov 2026 | Abdelaziz | ChatGPT (OpenAI) | `src/data.py` | "Help build and improve a Toronto exam-timetabling benchmark downloader and loader using the project's core.py contract, and debug download, indentation and dataset filename problems." | Downloaded Toronto Version II, loaded uta-s-92 with 638 exams and 21,329 students, confirmed int32 arrays, and obtained a zero-clash starting timetable |
+| 12 Dec 2026 | Abdelaziz | Claude (Anthropic) | `src/instance_table.py` | "Help me finish my dataset table script" | Ran it on all 13 datasets: 13 rows in results/toronto-instances.csv; uta-s-92 gives 638 exams, 21,329 students and 35 slots, as in the guide; four datasets (hec-s-92, lse-f-91, sta-f-83, yor-f-83) have no clash-free start |
+| 14 Dec 2026 | Abdelaziz | Claude (Anthropic) | `report/section-abdelaziz.md` | "Draft my report section (about 200 words): question, data and workload, using only numbers from our result files." | Numbers checked against results/toronto-instances.csv and results/scaling-43290.csv; Max corrected the run count (4,096 runs, job 43290) and supplied three sentences (who needs it, the generator, CPU-bound) |
