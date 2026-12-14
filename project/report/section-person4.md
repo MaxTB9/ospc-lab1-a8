@@ -8,4 +8,4 @@
 
 **CPU-bound.** At 32 workers on Toronto, `/usr/bin/time -v` reports 2,868 % CPU for the pool and 2,775 % for threads, with system time only 2 % and 1 % of the CPU time (job 42327). In `strace -c`, 87 % of system-call time is `futex` and `wait4`, which are waits (job 31056). Other users' jobs on the same node slowed 2 workers by about 20 % (97.2 s against 80.8 s, jobs 42455 and 42327), so every time is recorded with its node load.
 
-**Reproducibility.** The README passed a fresh-clone test on the cluster (job 31059); final test of the updated guide [pending, Mon 14].
+**Reproducibility.** The README passed a fresh-clone test on the cluster (job 31059); on 14 Dec the updated guide passed again, with all 13 tests and small runs of every job script (jobs 45744–45750).
