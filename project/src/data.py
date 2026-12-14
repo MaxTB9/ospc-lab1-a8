@@ -5,6 +5,7 @@
 
 from pathlib import Path
 from urllib.request import urlretrieve
+import subprocess
 from zipfile import ZipFile
 import numpy as np
 
@@ -59,11 +60,8 @@ def download_toronto(directory):
         full = directory / "Toronto-all.zip"
         if not full.exists():
             urlretrieve(TORONTO_ALL_URL, full)
-        with ZipFile(full) as zipped:
-            for member in zipped.namelist():
-                p = Path(member)
-                if p.suffix.lower() in (".crs", ".stu") and p.stem.lower() in missing:
-                    (directory / p.name).write_bytes(zipped.read(member))
+        # Claude (Anthropic): Python's zipfile cannot read the old "Implode" method, unzip can
+        subprocess.run(["unzip", "-n", "-q", str(full), *[f"{n}.*" for n in missing], "-d", str(directory)], check=True)
 
     return directory
 
