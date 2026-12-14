@@ -97,6 +97,18 @@ Job 42327 was preempted once and rerun by Slurm, and its CSVs hold both attempts
 
 **Instance table:** the 13 Toronto instances (slots, exams, students, enrolments, conflict density, clash-free start) are in `project/results/toronto-instances.csv`, made by `src/instance_table.py` from the Toronto data.
 
+To make it again. Step 2 gets only 6 of the 13 instances (`II.zip`), so first take the other 7 from the full archive, then run the script (it rewrites the CSV). Use `unzip`: Python's `zipfile` cannot read this old archive. Extract only these 7, so that uta-s-92 stays the `II.zip` version.
+
+```bash
+curl -L -o data/toronto/Toronto-all.zip https://people.cs.nott.ac.uk/pszrq/files/Toronto.zip
+```
+```bash
+unzip -n data/toronto/Toronto-all.zip 'car-*' 'kfu-*' 'lse-*' 'rye-*' 'tre-*' 'ute-*' -d data/toronto
+```
+```bash
+/data/software/envs/ospc/bin/python src/instance_table.py
+```
+
 **Report:** the members' sections are in `project/report/` (`section-*.md`, figure captions in `captions-renata.md`), and the AI-use log is `project/report/ai-log.md`.
 
 ## 6. Options
