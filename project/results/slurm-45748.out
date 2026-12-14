@@ -1,0 +1,34 @@
+# node julia, 8 CPUs, job 45748
+date: 2026-12-14T10:59:34+01:00
+asked: 8 CPUs, 16384 MB memory, partition cpu
+thread variables: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+python: /data/software/envs/ospc/bin/python 3.12.15
+numpy: 2.5.4
+numba: 0.68.0
+allowed CPUs: 8 -> 124,125,126,127,380,381,382,383
+threadpool: blas openblas 1 threads
+Model name:                              AMD EPYC 9745 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+L1d cache:                               12 MiB (256 instances)
+L2 cache:                                256 MiB (256 instances)
+L3 cache:                                512 MiB (16 instances)
+NUMA node(s):                            2
+cache of CPU 124: L1 Data 48K, shared by CPUs 124,380
+cache of CPU 124: L1 Instruction 32K, shared by CPUs 124,380
+cache of CPU 124: L2 Unified 1024K, shared by CPUs 124,380
+cache of CPU 124: L3 Unified 32768K, shared by CPUs 112-127,368-383
+node load: 137.29 137.58 142.68
+workers=1,4 per_worker=8 steps=100000 repeats=1 sizes=2419:30029:42
+== cache experiment: generated, 2419 exams, 30029 students, 42 slots ==
+pool-shared-int32 workers=1 repeat=0 anneal_per_run=24.074ms stream_per_run=1.569ms checksum=1314675729
+pool-shared-int32 workers=4 repeat=0 anneal_per_run=24.895ms stream_per_run=1.805ms checksum=3586958439
+pool-shared-int64 workers=1 repeat=0 anneal_per_run=24.673ms stream_per_run=1.592ms checksum=1314675729
+pool-shared-int64 workers=4 repeat=0 anneal_per_run=25.840ms stream_per_run=1.839ms checksum=3586958439
+pool-private-int32 workers=1 repeat=0 anneal_per_run=24.437ms stream_per_run=1.674ms checksum=1314675729
+pool-private-int32 workers=4 repeat=0 anneal_per_run=26.066ms stream_per_run=1.903ms checksum=3586958439
+pool-private-int64 workers=1 repeat=0 anneal_per_run=25.101ms stream_per_run=1.678ms checksum=1314675729
+pool-private-int64 workers=4 repeat=0 anneal_per_run=28.181ms stream_per_run=1.872ms checksum=3586958439
+node load at the end: 138.23 137.77 142.72
+done: ../results/cache-45748.csv

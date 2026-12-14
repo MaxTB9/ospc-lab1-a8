@@ -1,0 +1,26 @@
+# node julia, 2 CPUs, job 45749
+date: 2026-12-14T10:59:40+01:00
+asked: 2 CPUs, 4096 MB memory, partition cpu
+thread variables: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+python: /data/software/envs/ospc/bin/python 3.12.15
+numpy: 2.5.4
+numba: 0.68.0
+allowed CPUs: 2 -> 128,384
+threadpool: blas openblas 1 threads
+Model name:                              AMD EPYC 9745 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+L1d cache:                               12 MiB (256 instances)
+L2 cache:                                256 MiB (256 instances)
+L3 cache:                                512 MiB (16 instances)
+NUMA node(s):                            2
+cache of CPU 128: L1 Data 48K, shared by CPUs 128,384
+cache of CPU 128: L1 Instruction 32K, shared by CPUs 128,384
+cache of CPU 128: L2 Unified 1024K, shared by CPUs 128,384
+cache of CPU 128: L3 Unified 32768K, shared by CPUs 128-143,384-399
+node load: 138.23 137.77 142.72
+python: 6277.8 ns per step, first call 0.007s, second 0.007s, checksum=1962589243
+numpy: 5670.0 ns per step, first call 0.006s, second 0.006s, checksum=1962589243
+numba: 170.9 ns per step, first call 0.329s, second 0.001s, checksum=1962589243
+done: ../results/race-45749.csv

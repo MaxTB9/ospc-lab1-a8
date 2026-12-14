@@ -1,0 +1,13 @@
+thread variables: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+job=45746 node=julia date=2026-12-14T10:58:24+01:00
+python=Python 3.11.3 numba=0.58.1
+allowed CPUs: 8, affinity:  120-123,376-379
+workers=4 chunks=1 8 repeats=1 runs=64 steps=100000 patience=20000 instance=toy
+node load: 136.10 137.34 143.01
+== static ==
+workers=4 repeat=0 pool_start=0.136s wall=0.168s checksum=4167884261
+== dynamic, chunk 1 ==
+workers=4 repeat=0 pool_start=0.129s wall=0.168s checksum=4167884261
+== dynamic, chunk 8 ==
+workers=4 repeat=0 pool_start=0.197s wall=0.167s checksum=4167884261
+done: ../results/schedule-45746.csv
